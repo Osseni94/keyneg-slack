@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "keyneg-slack"
+version = "0.1.0"
+description = "Real-time negative sentiment detection for Slack workspaces"
+readme = "README.md"
+license = {text = "Proprietary"}
+authors = [
+    {name = "Kaossara Osseni", email = "admin@grandnasser.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Topic :: Communications :: Chat",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+keywords = ["slack", "sentiment", "nlp", "keyneg", "hr", "analytics"]
+requires-python = ">=3.9"
+dependencies = [
+    "slack-bolt>=1.18.0",
+    "slack-sdk>=3.21.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "httpx>=0.24.0",
+    "keyneg>=0.2.0",
+]
+
+[project.optional-dependencies]
+rust = [
+    "keyneg-enterprise-rs>=0.1.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+    "black>=23.0.0",
+]
+
+[project.scripts]
+keyneg-slack = "keyneg_slack.cli:main"
+
+[project.urls]
+Homepage = "https://grandnasser.com"
+Documentation = "https://grandnasser.com/docs/keyneg-slack"
+Repository = "https://github.com/Osseni94/keyneg-slack"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["keyneg_slack*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
